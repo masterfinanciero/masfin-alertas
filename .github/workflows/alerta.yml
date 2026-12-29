@@ -1,8 +1,12 @@
 name: Alerta Granero MASFIN
 on:
   schedule:
-    - cron: "*/5 * * * *"   # cada 5 min: Última Hora; lo horario (noticias, contenido, Granero) en la primera corrida de cada hora
-  workflow_dispatch: {}     # botón "Run workflow" para probar a mano
+    - cron: "*/5 * * * *"   # respaldo; el reloj principal es cron-job.org (GitHub atrasa mucho sus horarios)
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "prueba = manda Granero y víspera ya; auto = corrida normal"
+        default: "prueba"
 permissions:
   contents: write
 concurrency:
@@ -22,7 +26,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_BOLSA: ${{ secrets.TELEGRAM_CHAT_BOLSA }}
           TELEGRAM_CHAT_TRADING: ${{ secrets.TELEGRAM_CHAT_TRADING }}
-        run: python alerta.py ${{ github.event_name == 'workflow_dispatch' && '--diaria' || '' }}
+        run: python alerta.py ${{ github.event.inputs.modo == 'prueba' && '--diaria' || '' }}
       - name: Guardar estado y semáforo
         run: |
           git config user.name "Granero MASFIN"
