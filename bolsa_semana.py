@@ -13,6 +13,8 @@ MOV = ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "AVGO", "JPM", "
        "NFLX", "AMD", "PLTR", "ORCL", "CRM", "ADBE", "INTC", "BAC", "WMT", "XOM", "KO", "DIS", "NKE", "PYPL",
        "UBER", "SHOP", "COIN", "MSTR", "CIB", "EC", "SPY", "QQQ", "GLD"]
 CRIPTO = [("BTC-USD", "Bitcoin"), ("ETH-USD", "Ethereum"), ("SOL-USD", "Solana"), ("XRP-USD", "XRP")]
+CUENTAS = ('\n\n🏦 Invierta con acciones reales: <a href="https://ibkr.com/referral/nilton962">Interactive Brokers</a> · '
+           '<a href="https://geolink.xtb.com/BaXU6">XTB</a> <i>(enlaces de afiliado)</i>')
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 
 
@@ -120,12 +122,12 @@ def mensajes(co, get, b):
     hoy = co.date(); sem = co.weekday(); out = []
     if co.hour == 8 and sem == 0:
         m = dividendos(get, hoy)
-        if m: out.append(("TELEGRAM_CHAT_BOLSA", m))
+        if m: out.append(("TELEGRAM_CHAT_BOLSA", m + CUENTAS))
     if co.hour == 12 and sem == 2 and b.get("portafolios"):
         p = b["portafolios"][(co.isocalendar()[1]) % len(b["portafolios"])]
-        try: out.append(("TELEGRAM_CHAT_BOLSA", portafolio(get, p)))
+        try: out.append(("TELEGRAM_CHAT_BOLSA", portafolio(get, p) + CUENTAS))
         except Exception as e: print("Portafolio sin dato:", e)
     if co.hour == 17 and sem == 4:
         m = semana(get, hoy)
-        if m: out.append(("TELEGRAM_CHAT_BOLSA", m))
+        if m: out.append(("TELEGRAM_CHAT_BOLSA", m + CUENTAS))
     return out
