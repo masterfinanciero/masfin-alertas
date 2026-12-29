@@ -150,7 +150,7 @@ def main():
     try:
         import noticias
         for m in noticias.mensajes(noticias.calendario(get), ahora, vispera=diaria):
-            enviar("TELEGRAM_CHAT_TRADING", m + "\n\n<i>Herramienta educativa MASFIN; no es recomendación personal.</i>")
+            enviar("TELEGRAM_CHAT_TRADING", m + "\n<i>Educativo</i>")
     except Exception as e:
         print("Calendario no disponible:", e)
     if "--diaria" in sys.argv:  # corrida manual desde "Run workflow": prueba de conexión
@@ -174,67 +174,31 @@ def granero():
         print("FRED no respondió:", e)
 
     msgs = []
-    pie = ("\n\n<i>Herramienta educativa MASFIN. Reglas públicas y probadas con "
-           "datos históricos; no es una recomendación personal. Resultados "
-           "pasados no garantizan resultados futuros.</i>")
+    pie = "\n<i>Educativo · no es recomendación</i>"
 
     if T["cambio"]:
         if T["estado"] == 1:
-            msgs.append(
-                "🟢 <b>GRANERO MASFIN · ENTRAR A BITCOIN</b>\n\n"
-                f"Bitcoin cerró 2 días seguidos por encima de su media de 50 días "
-                f"({usd(T['precio'])} vs {usd(T['media'])}).\n\n"
-                "<b>Qué hacer hoy:</b>\n"
-                "• Interactive Brokers: venda su <b>SGOV</b> de la bolsa Tendencia y compre <b>IBIT</b> con el 100%.\n"
-                "• Exness (poca plata): compre <b>BTCUSD</b>, 0,01 lote por cada "
-                f"{usd(T['precio'] * 0.01)} de su bolsa Tendencia. Sin apalancamiento extra.\n"
-                "• Bala de Invierno y Siembra: no se tocan.")
+            msgs.append("🟢 <b>ENTRAR A BITCOIN</b>\n"
+                        "Vender SGOV → comprar <b>IBIT</b>\n"
+                        f"💵 Exness: BTCUSD 0,01 lote por cada {usd(T['precio'] * 0.01)}\n"
+                        "🔒 Bala y Siembra: no se tocan")
         else:
-            msgs.append(
-                "🔴 <b>GRANERO MASFIN · SALIR DE BITCOIN</b>\n\n"
-                f"Bitcoin cerró 2 días seguidos por debajo de su media de 50 días "
-                f"({usd(T['precio'])} vs {usd(T['media'])}).\n\n"
-                "<b>Qué hacer hoy:</b>\n"
-                "• Interactive Brokers: venda el <b>IBIT</b> de la bolsa Tendencia y compre <b>SGOV</b> con el 100%.\n"
-                "• Exness: cierre su <b>BTCUSD</b> de la bolsa Tendencia.\n"
-                "• Bala de Invierno y Siembra: NO se venden (son de largo plazo).")
+            msgs.append("🔴 <b>SALIR DE BITCOIN</b>\n"
+                        "Vender IBIT → comprar <b>SGOV</b>\n"
+                        "💵 Exness: cerrar BTCUSD\n"
+                        "🔒 Bala y Siembra: no se tocan")
     if W["bala2"]:
-        msgs.append(
-            "❄️ <b>GRANERO MASFIN · BALA DE INVIERNO 2 de 3</b>\n\n"
-            f"Bitcoin cayó 70% desde su pico ({usd(W['pico'])}). Hoy: {usd(T['precio'])}.\n"
-            "<b>Qué hacer:</b> compre IBIT (o BTCUSD) con el segundo tercio de su Bala de Invierno "
-            "y déjelo quieto 24 meses.")
+        msgs.append("❄️ <b>BALA DE INVIERNO 2/3</b>\nBitcoin −70% desde el pico\nComprar <b>IBIT</b> · dejarlo 24 meses")
     if W["bala3"]:
-        msgs.append(
-            "❄️ <b>GRANERO MASFIN · BALA DE INVIERNO 3 de 3</b>\n\n"
-            "Bitcoin cerró el mes por encima de su media de 10 meses: el invierno terminó.\n"
-            "<b>Qué hacer:</b> compre IBIT (o BTCUSD) con el último tercio de su Bala de Invierno "
-            "y déjelo quieto 24 meses.")
+        msgs.append("❄️ <b>BALA DE INVIERNO 3/3</b>\nTerminó el invierno\nComprar <b>IBIT</b> · dejarlo 24 meses")
     if primer_recorte:
-        msgs.append(
-            "🥇 <b>GRANERO MASFIN · ORO DE RECORTES</b>\n\n"
-            f"La Fed hizo el PRIMER recorte de tasas del ciclo (techo nuevo {tasa:.2f}%).\n"
-            "<b>Qué hacer:</b> compre la Bala de Oro (GLD en Interactive Brokers, o XAUUSD en Exness "
-            "si su cuenta lo aguanta sin apalancamiento) y déjela 24 meses.")
+        msgs.append("🥇 <b>ORO DE RECORTES</b>\nPrimer recorte de la Fed\nComprar <b>GLD</b> · dejarlo 24 meses")
     if hoy.day == 1:
-        estado = "DENTRO (IBIT)" if T["estado"] else "FUERA (SGOV)"
-        msgs.append(
-            "🌾 <b>GRANERO MASFIN · SIEMBRA DEL MES</b>\n\n"
-            "Hoy toca la siembra mensual:\n"
-            "• Oro: compre GLD con su cuota del mes (o súmela a XAUUSD si su cuenta lo aguanta).\n"
-            "• Nasdaq: compre QQQ con su cuota del mes.\n"
-            f"• Bitcoin de la siembra: hoy la Tendencia está <b>{estado}</b>; si está FUERA, la cuota va a SGOV.\n"
-            f"\nBitcoin {usd(T['precio'])} · media 50 {usd(T['media'])} · "
-            f"caída desde el pico {W['caida']*100:.0f}% · mes {W['meses']} del ciclo.")
+        estado = "🟢 DENTRO" if T["estado"] else "🔴 FUERA → su cuota va a SGOV"
+        msgs.append(f"🌾 <b>SIEMBRA DEL MES</b>\nComprar <b>GLD</b> + <b>QQQ</b> con su cuota\nBitcoin: {estado}")
     elif hoy.weekday() == 6 and not msgs:
         estado = "🟢 DENTRO" if T["estado"] else "🔴 FUERA"
-        msgs.append(
-            "📊 <b>Semáforo Granero de la semana</b>\n\n"
-            f"Tendencia Bitcoin 50: {estado}\n"
-            f"Bitcoin {usd(T['precio'])} · media 50 {usd(T['media'])}\n"
-            f"Invierno: mes {W['meses']} desde el pico, caída {W['caida']*100:.0f}% "
-            f"(bala 2 en {usd(W['nivel70'])})\n"
-            f"Oro {usd(oro[-1][1])}\n\nSin órdenes esta semana. Nada que hacer. 🧘")
+        msgs.append(f"📊 <b>SEMÁFORO DE LA SEMANA</b>\nBitcoin: {estado}\n❄️ Invierno: mes {W['meses']} · {W['caida']*100:.0f}%\n🧘 Nada que hacer")
 
     for m in msgs:
         enviar("TELEGRAM_CHAT_BOLSA", m + pie)
