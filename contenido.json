@@ -117,7 +117,7 @@
   },
   {
    "t": "Tendencia Bitcoin 50",
-   "x": "Regla MASFIN validada 2015-2026: dentro de Bitcoin solo con 2 cierres sobre su media de 50 días. La alerta llega sola a este canal."
+   "x": "Regla MASFIN validada 2015-2026: dentro de Bitcoin solo con 2 cierres sobre su media de 50 días. La alerta llega sola a este tema."
   },
   {
    "t": "Acertijo",
@@ -258,7 +258,7 @@
  "ventajas": [
   {
    "t": "Tendencia Bitcoin 50 · validada",
-   "x": "Dentro de Bitcoin solo con 2 cierres diarios seguidos sobre su media de 50 días; fuera con 2 por debajo. Probada 2015-2026 en dos períodos distintos. La alerta llega sola a este canal."
+   "x": "Dentro de Bitcoin solo con 2 cierres diarios seguidos sobre su media de 50 días; fuera con 2 por debajo. Probada 2015-2026 en dos períodos distintos. La alerta llega sola a este tema."
   },
   {
    "t": "Oro de Recortes · en observación",
