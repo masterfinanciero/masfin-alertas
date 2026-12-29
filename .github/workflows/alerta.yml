@@ -1,0 +1,29 @@
+name: Alerta Granero MASFIN
+on:
+  schedule:
+    - cron: "5 * * * *"    # cada hora; a las 0:05 UTC (7:05 p. m. Colombia) hace además el Granero
+  workflow_dispatch: {}     # botón "Run workflow" para probar a mano
+permissions:
+  contents: write
+jobs:
+  alerta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Revisar reglas y avisar
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_BOLSA: ${{ secrets.TELEGRAM_CHAT_BOLSA }}
+          TELEGRAM_CHAT_TRADING: ${{ secrets.TELEGRAM_CHAT_TRADING }}
+        run: python alerta.py ${{ github.event_name == 'workflow_dispatch' && '--diaria' || '' }}
+      - name: Guardar el semáforo del día
+        run: |
+          git config user.name "Granero MASFIN"
+          git config user.email "granero@users.noreply.github.com"
+          [ -f docs/index.html ] || exit 0
+          git add docs/index.html
+          git diff --cached --quiet || git commit -m "Semáforo $(date -u +%F)"
+          git push
