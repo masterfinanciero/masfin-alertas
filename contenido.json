@@ -207,10 +207,70 @@
    "x": "La diferencia entre invertir y apostar es tener reglas escritas: cuándo entra, cuánto y cuándo sale."
   }
  ],
- "redes": [
-  "📲 Más contenido diario en Instagram: <a href=\"https://instagram.com/danilo.masfin\">@danilo.masfin</a>",
-  "🎥 Videos cortos en TikTok: <a href=\"https://www.tiktok.com/@master.financiero\">@master.financiero</a>",
-  "▶️ Clases completas en YouTube: <a href=\"https://www.youtube.com/@jovenesfinancieros\">Master Financiero</a>",
-  "👍 Síganos en Facebook: Máster Financiero"
+ "frases": [
+  "El mercado le paga a la paciencia, no al afán.",
+  "Primero se protege la cuenta. Después se gana.",
+  "Un mal día con stop es un buen día de disciplina.",
+  "No necesita acertar siempre: necesita una regla que gane a largo plazo.",
+  "El que no tiene plan, termina siendo la liquidez del que sí lo tiene.",
+  "Menos operaciones, mejores operaciones.",
+  "La racha perdedora no es el problema. Abandonar el sistema en la racha, sí.",
+  "Usted no controla el mercado. Controla su riesgo.",
+  "Lo que no se mide, no se mejora. Anote cada operación.",
+  "Invertir es aburrido cuando se hace bien.",
+  "La constancia le gana al talento cuando el talento no es constante.",
+  "De cero a capo no es un salto: son mil pasos pequeños."
+ ],
+ "estudios": [
+  {
+   "t": "Los que más operan, menos ganan",
+   "x": "Barber y Odean (2000) estudiaron 66.000 cuentas de un bróker en EE. UU.: los que más operaban ganaron cerca de 6 puntos menos al año que el mercado. Operar más no es ganar más."
+  },
+  {
+   "t": "El 97% del day trading pierde",
+   "x": "Chague, De-Losso y Giovannetti (2019) siguieron a todos los day traders de futuros de Brasil: de los que insistieron más de 300 días, el 97% perdió dinero. Sin ventaja validada, el day trading es una apuesta."
+  },
+  {
+   "t": "La tendencia sí existe",
+   "x": "Moskowitz, Ooi y Pedersen (2012) probaron 58 mercados durante décadas: lo que venía subiendo tendía a seguir subiendo por meses. Es la base de reglas como Tendencia Bitcoin 50."
+  },
+  {
+   "t": "La media móvil que baja las caídas",
+   "x": "Faber (2007) mostró que estar dentro de un activo solo cuando cierra por encima de su media de 10 meses mantuvo retornos parecidos con caídas mucho menores."
+  },
+  {
+   "t": "Duele el doble perder",
+   "x": "Kahneman y Tversky (1979, Teoría Prospectiva): una pérdida duele cerca del doble de lo que alegra una ganancia igual. Por eso cuesta tanto cerrar una pérdida: el stop decide por usted."
+  },
+  {
+   "t": "Los números redondos frenan el precio",
+   "x": "Osler (2003) encontró que las órdenes de stop y de toma de ganancias se amontonan en precios redondos. Por eso el oro respeta tanto niveles terminados en 00 y 50."
+  },
+  {
+   "t": "Sorpresa, no dato",
+   "x": "Andersen, Bollerslev, Diebold y Vega (2003): las divisas saltan según la diferencia entre el dato publicado y lo esperado, no por el dato solo. Así validamos cada noticia en MASFIN."
+  },
+  {
+   "t": "El día antes de la Fed",
+   "x": "Lucca y Moench (2015) mostraron que gran parte de la subida del S&P 500 durante años ocurrió en las 24 horas antes de los anuncios de la Fed."
+  }
+ ],
+ "ventajas": [
+  {
+   "t": "Tendencia Bitcoin 50 · validada",
+   "x": "Dentro de Bitcoin solo con 2 cierres diarios seguidos sobre su media de 50 días; fuera con 2 por debajo. Probada 2015-2026 en dos períodos distintos. La alerta llega sola a este canal."
+  },
+  {
+   "t": "Oro de Recortes · en observación",
+   "x": "Comprar oro (GLD) en el primer recorte de la Fed tras 12 meses sin recortes y dejarlo 24 meses. 4 de 4 veces en ganancia, pero son pocos casos: sigue en observación."
+  },
+  {
+   "t": "Bala de Invierno · en observación",
+   "x": "Bitcoin suele tocar fondo 12 a 14 meses después de su pico. La Bala compra en 3 partes: mes 14, caída de −70% y primer cierre mensual sobre la media de 10 meses."
+  },
+  {
+   "t": "Siembra mensual",
+   "x": "Comprar oro y Nasdaq con la misma cuota cada mes, sin mirar el precio. No es una ventaja de corto plazo: es la forma más simple de no depender del timing."
+  }
  ]
 }

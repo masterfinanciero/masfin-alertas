@@ -144,28 +144,55 @@ def enviar(chat_env, texto):
         data=data, timeout=30).read()
 
 
+def cargar_estado():
+    try:
+        with open("docs/estado.json", encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+def guardar_estado(e):
+    os.makedirs("docs", exist_ok=True)
+    with open("docs/estado.json", "w", encoding="utf-8") as fh:
+        json.dump(e, fh, ensure_ascii=False)
+
+
 def main():
+    """Corre cada 5 minutos. Última Hora en todas; lo horario solo en la primera corrida de cada hora."""
+    from pie import PIE
     ahora = dt.datetime.now(dt.timezone.utc)
-    diaria = ahora.hour == 0 or "--diaria" in sys.argv
+    manual = "--diaria" in sys.argv
+    estado = cargar_estado()
     try:
-        import noticias
-        for m in noticias.mensajes(noticias.calendario(get), ahora, vispera=diaria):
-            enviar("TELEGRAM_CHAT_TRADING", m + "\n<i>Educativo</i>")
+        import ultima_hora
+        for m in ultima_hora.revisar(get, estado, ahora):
+            enviar("TELEGRAM_CHAT_TRADING", m + PIE)
     except Exception as e:
-        print("Calendario no disponible:", e)
-    try:
-        import contenido
-        for chat, m in contenido.mensajes(ahora, get):
-            enviar(chat, m)
-    except Exception as e:
-        print("Contenido no disponible:", e)
-    if "--diaria" in sys.argv:  # corrida manual desde "Run workflow": prueba de conexión
-        for chat in ("TELEGRAM_CHAT_BOLSA", "TELEGRAM_CHAT_TRADING"):
-            enviar(chat, "✅ <b>Alertas MASFIN conectadas.</b> Desde hoy los avisos llegan solos a este canal.")
-    if diaria:
-        granero()
+        print("Última hora no disponible:", e)
+    marca = ahora.strftime("%Y-%m-%dT%H")
+    nueva_hora = estado.get("hora") != marca
+    if nueva_hora or manual:
+        estado["hora"] = marca
+        diaria = ahora.hour == 0 or manual
+        try:
+            import noticias
+            for m in noticias.mensajes(noticias.calendario(get), ahora, vispera=diaria):
+                enviar("TELEGRAM_CHAT_TRADING", m + PIE)
+        except Exception as e:
+            print("Calendario no disponible:", e)
+        if not manual:
+            try:
+                import contenido
+                for chat, m in contenido.mensajes(ahora, get):
+                    enviar(chat, m)
+            except Exception as e:
+                print("Contenido no disponible:", e)
+        if diaria:
+            granero()
     else:
-        print("Corrida horaria: solo noticias")
+        print("Corrida de 5 minutos: solo Última Hora")
+    guardar_estado(estado)
 
 
 def granero():
@@ -180,7 +207,7 @@ def granero():
         print("FRED no respondió:", e)
 
     msgs = []
-    pie = "\n<i>Educativo · no es recomendación</i>"
+    from pie import PIE as pie
 
     if T["cambio"]:
         if T["estado"] == 1:
