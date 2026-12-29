@@ -16,18 +16,25 @@ FUENTE = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
 
 # (país, texto que debe contener el título, módulo del Arsenal, activo, nota)
 ARSENAL = [
-    ("USD", "Non-Farm Employment Change", "Kairós + Rebote NFP", "Oro y Nasdaq", "Alto impacto: entrada en el segundo 1"),
-    ("USD", "ADP Non-Farm", "ADP Sorpresa", "Oro", "Solo si hay sorpresa grande"),
-    ("USD", "CPI", "Kairós", "Oro", "IPC: alto impacto"),
-    ("USD", "PPI", "Kairós", "Oro", ""),
-    ("USD", "Retail Sales", "Venta Ventas Minoristas + Kairós", "Nasdaq y oro", ""),
-    ("USD", "Unemployment Claims", "Kairós", "Oro", ""),
-    ("USD", "Advance GDP", "Kairós", "Oro", ""),
-    ("USD", "Federal Funds Rate", "FOMC PRE", "Oro y Nasdaq", "Decisión de la Fed"),
-    ("USD", "Flash Manufacturing PMI", "PMI en contra", "Oro", "9:45 NY: se opera EN CONTRA del dato"),
-    ("USD", "Flash Services PMI", "PMI en contra", "Oro", "9:45 NY: se opera EN CONTRA del dato"),
-    ("CNY", "Industrial Production", "IPI China", "Oro", ""),
-    ("EUR", "Main Refinancing Rate", "Quiebre de Asia BCE", "EUR/USD", "Solo con el BCE en ciclo de subidas"),
+    # el orden importa: lo más específico primero (ADP antes que NFP)
+    ("USD", "ADP Non-Farm", "14 ADP Sorpresa", "Nasdaq 8:20", "Solo con sorpresa de 50K o más"),
+    ("USD", "Non-Farm Employment Change", "13 Rebote NFP", "Nasdaq 9:00", "En contra del impulso del empleo"),
+    ("USD", "Retail Sales", "1 Ventas Minoristas", "Nasdaq 8:35 (venta)", ""),
+    ("USD", "Industrial Production", "1b Ventas Minoristas (día de Producción)", "Nasdaq 8:35", ""),
+    ("USD", "PPI", "2 IPP", "Nasdaq 9:30", "En contra de la vela limpia"),
+    ("USD", "CPI", "3 IPC", "Nasdaq 9:30", "En contra de la vela"),
+    ("USD", "Housing Starts", "4 Inicios de Vivienda", "Nasdaq 9:30", "En contra (vela limpia)"),
+    ("USD", "ISM Manufacturing PMI", "5 ISM Dólar Guía", "Nasdaq 10:05", "Con el dólar"),
+    ("USD", "ISM Services PMI", "18 ISM Servicios", "Nasdaq 10:05", "Solo con sorpresa de 1 punto o más"),
+    ("USD", "Prelim GDP", "7 PIB Oro", "Oro 8:35", "2.ª lectura"),
+    ("USD", "Final GDP", "7 PIB Oro", "Oro 8:35", "3.ª lectura"),
+    ("USD", "Chicago Fed", "8/9 Chicago Fed", "Lunes: Nasdaq · otro día: oro", "En observación"),
+    ("USD", "Federal Funds Rate", "15 Tonómetro Fed", "Oro 2:00-4:00 p. m. NY", "Día de la Fed"),
+    ("GBP", "GDP m/m", "11 PIB Reino Unido", "Nasdaq 2:05 a. m. NY", "En observación"),
+    ("GBP", "Official Bank Rate", "22 Reverso BoE", "GBP/USD", "Media bala"),
+    ("AUD", "Monetary Policy Meeting Minutes", "12 Actas del RBA", "Nasdaq", "En observación"),
+    ("JPY", "BOJ Policy Rate", "10 Eco del BoJ", "Nasdaq de noche", "En observación"),
+    ("EUR", "Main Refinancing Rate", "20 Quiebre de Asia BCE", "EUR/USD", "Solo con el BCE en ciclo de subidas"),
 ]
 
 
