@@ -153,6 +153,12 @@ def main():
             enviar("TELEGRAM_CHAT_TRADING", m + "\n<i>Educativo</i>")
     except Exception as e:
         print("Calendario no disponible:", e)
+    try:
+        import contenido
+        for chat, m in contenido.mensajes(ahora, get):
+            enviar(chat, m)
+    except Exception as e:
+        print("Contenido no disponible:", e)
     if "--diaria" in sys.argv:  # corrida manual desde "Run workflow": prueba de conexión
         for chat in ("TELEGRAM_CHAT_BOLSA", "TELEGRAM_CHAT_TRADING"):
             enviar(chat, "✅ <b>Alertas MASFIN conectadas.</b> Desde hoy los avisos llegan solos a este canal.")

@@ -1,0 +1,216 @@
+{
+ "trading": [
+  {
+   "t": "Regla del 1%",
+   "x": "Nunca arriesgue más del 1% de la cuenta en una operación. Con 10 pérdidas seguidas usted sigue con el 90% de la cuenta."
+  },
+  {
+   "t": "El peor escenario",
+   "x": "Si gana 4 de 10 operaciones pero cada ganadora paga 2R y cada perdedora cuesta 1R, termina en +2R. No necesita acertar siempre."
+  },
+  {
+   "t": "¿Qué es la R?",
+   "x": "R es lo que usted arriesga al stop. Si arriesga $50, 1R = $50. Medir en R le quita la emoción al dinero."
+  },
+  {
+   "t": "Esperanza matemática",
+   "x": "Acierto × ganancia media − fallo × pérdida media. Si da positivo, su sistema gana a largo plazo. Si da negativo, ningún truco lo salva."
+  },
+  {
+   "t": "El stop no se mueve",
+   "x": "El stop se pone antes de entrar y no se aleja nunca. Alejarlo es convertir una pérdida pequeña en una grande."
+  },
+  {
+   "t": "Noticia fuerte, spread ancho",
+   "x": "En NFP o IPC el spread se abre varios segundos. Por eso el Arsenal entra minutos después, no en el segundo cero."
+  },
+  {
+   "t": "Tope diario",
+   "x": "Si el día ya perdió 1R, se acaba el día. La revancha es la forma más rápida de quemar una cuenta."
+  },
+  {
+   "t": "La racha perdedora es normal",
+   "x": "Un sistema con 60% de acierto tiene rachas de 5 pérdidas seguidas varias veces al año. Si lo sabe antes, no lo abandona."
+  },
+  {
+   "t": "Tamaño de posición",
+   "x": "Lote = riesgo en $ ÷ (distancia del stop × valor del punto). Primero el riesgo, después el lote. Nunca al revés."
+  },
+  {
+   "t": "Apalancamiento no es riesgo",
+   "x": "El riesgo lo decide su stop y su lote, no el 1:500 de la cuenta. El apalancamiento solo cambia el margen."
+  },
+  {
+   "t": "El dólar manda",
+   "x": "Dólar fuerte suele pesar sobre el oro y el Nasdaq. Antes de operar, mire hacia dónde va el dólar en el día."
+  },
+  {
+   "t": "Sorpresa, no dato",
+   "x": "El mercado no reacciona al dato: reacciona a la diferencia entre el dato y la previsión. Esa diferencia es la sorpresa."
+  },
+  {
+   "t": "Fondeo: el colchón primero",
+   "x": "En una cuenta fondeada, primero construya el colchón y después suba el riesgo. Al revés se quema la cuenta."
+  },
+  {
+   "t": "Diario de trading",
+   "x": "Anote entrada, stop, salida y emoción de cada operación. Lo que no se mide no se mejora."
+  },
+  {
+   "t": "Una sola operación a la vez",
+   "x": "Encimar operaciones en el mismo activo duplica el riesgo sin que se note. El Arsenal opera una por activo."
+  },
+  {
+   "t": "El horario importa",
+   "x": "El oro y el Nasdaq se mueven más en la apertura de Nueva York. Fuera de esas horas, menos movimiento y más ruido."
+  },
+  {
+   "t": "Backtest con costos",
+   "x": "Un backtest sin spread ni comisiones engaña. Toda ventaja MASFIN se prueba con costos incluidos."
+  },
+  {
+   "t": "Meseta, no pico",
+   "x": "Al optimizar un stop o un objetivo, quédese con la zona donde los valores vecinos también ganan. El pico suele ser suerte."
+  },
+  {
+   "t": "Demo con disciplina real",
+   "x": "La demo sirve si la opera como si fuera real: mismo riesgo, mismas reglas. Si no, solo entrena malos hábitos."
+  },
+  {
+   "t": "Retire ganancias",
+   "x": "Retirar parte de las ganancias cada mes protege lo ganado y le recuerda que el trading es un negocio."
+  },
+  {
+   "t": "La Fed y las tasas",
+   "x": "Tasas más altas suelen fortalecer el dólar. Por eso los días de la Fed el oro y el Nasdaq se mueven tanto."
+  },
+  {
+   "t": "No opere aburrido",
+   "x": "Si no hay señal, no hay operación. El aburrimiento cuesta más que cualquier comisión."
+  },
+  {
+   "t": "Ventaja validada",
+   "x": "Una ventaja MASFIN debe ganar en dos períodos distintos y con costos. Si solo ganó en uno, es ruido."
+  },
+  {
+   "t": "Cuidado con el fin de semana",
+   "x": "Dejar posiciones abiertas el viernes expone a huecos de precio el lunes. Si no es parte del sistema, cierre."
+  },
+  {
+   "t": "Calendario primero",
+   "x": "Antes de prender la plataforma, revise el calendario económico. Una noticia fuerte cambia el día entero."
+  }
+ ],
+ "bolsa": [
+  {
+   "t": "Interés compuesto",
+   "x": "$100 al mes al 10% anual son unos $20.000 en 10 años y unos $72.000 en 20. El tiempo trabaja más que el capital."
+  },
+  {
+   "t": "Acertijo",
+   "x": "Si una acción cae 50%, ¿cuánto tiene que subir para volver a su precio inicial?",
+   "r": "100%. Si cae de $100 a $50, necesita subir $50, que es el 100% de $50."
+  },
+  {
+   "t": "DCA en palabras simples",
+   "x": "Invertir la misma cantidad cada mes compra más unidades cuando el precio está bajo. Así se elimina la pregunta de cuándo entrar."
+  },
+  {
+   "t": "Tendencia Bitcoin 50",
+   "x": "Regla MASFIN validada 2015-2026: dentro de Bitcoin solo con 2 cierres sobre su media de 50 días. La alerta llega sola a este canal."
+  },
+  {
+   "t": "Acertijo",
+   "x": "Invierte $1.000. El año 1 gana 20% y el año 2 pierde 20%. ¿Con cuánto termina?",
+   "r": "Con $960. Subir 20% y bajar 20% no deja igual: 1.000 × 1,2 × 0,8 = 960."
+  },
+  {
+   "t": "SGOV: la plata quieta trabaja",
+   "x": "Mientras espera una señal, el efectivo en un ETF de letras del Tesoro como SGOV gana intereses en vez de quedarse quieto."
+  },
+  {
+   "t": "Diversificar de verdad",
+   "x": "Oro, Nasdaq y Bitcoin no suelen caer todos al mismo tiempo. Mezclarlos baja la caída máxima del portafolio."
+  },
+  {
+   "t": "Acertijo",
+   "x": "¿Qué riesgo es mayor: tener 1 acción o tener un ETF del Nasdaq-100?",
+   "r": "Tener 1 acción. El ETF reparte el riesgo en 100 empresas; si una quiebra, casi no se nota."
+  },
+  {
+   "t": "El costo escondido",
+   "x": "Un fondo que cobra 2% al año se come cerca de un tercio de la ganancia en 20 años. Revise siempre el costo del ETF."
+  },
+  {
+   "t": "La caída máxima",
+   "x": "Antes de invertir, pregúntese: ¿aguanto ver mi cuenta 30% abajo sin vender? Si la respuesta es no, baje el riesgo."
+  },
+  {
+   "t": "Acertijo",
+   "x": "Bitcoin pasa de $50.000 a $100.000. Usted compró $500. ¿Cuánto tiene ahora?",
+   "r": "$1.000. El precio se duplicó y su inversión también."
+  },
+  {
+   "t": "Oro de largo plazo",
+   "x": "El oro no paga dividendos, pero protege cuando el dólar se debilita. Por eso va en la siembra mensual del Granero."
+  },
+  {
+   "t": "Comprar caro y vender barato",
+   "x": "El error más común: comprar después de una gran subida por miedo a quedarse afuera y vender en la caída por miedo. Las reglas evitan eso."
+  },
+  {
+   "t": "Acertijo",
+   "x": "¿Qué es mejor: 8% al año durante 30 años o 15% al año durante 10 años?",
+   "r": "8% por 30 años: $1 se vuelve unos $10. 15% por 10 años: $1 se vuelve unos $4. El tiempo gana."
+  },
+  {
+   "t": "Fondo de emergencia primero",
+   "x": "Antes de invertir en bolsa, ahorre de 3 a 6 meses de gastos. Así nunca tendrá que vender en el peor momento."
+  },
+  {
+   "t": "Fracciones de acción",
+   "x": "En Interactive Brokers puede comprar fracciones: con $50 ya puede tener parte de QQQ o GLD."
+  },
+  {
+   "t": "Acertijo",
+   "x": "Un ETF sube 10% cada año. ¿Cuántos años tarda en duplicarse?",
+   "r": "Unos 7 años. Regla del 72: 72 ÷ 10 = 7,2 años."
+  },
+  {
+   "t": "Invierno Bitcoin",
+   "x": "Los fondos de los ciclos de Bitcoin llegaron 12 a 14 meses después del pico. La Bala de Invierno compra en tres partes."
+  },
+  {
+   "t": "Rebalancear",
+   "x": "Una vez al año, devuelva cada activo a su porcentaje. Vende lo que subió y compra lo que bajó, sin adivinar."
+  },
+  {
+   "t": "Acertijo",
+   "x": "Si el dólar se debilita, ¿qué suele pasar con el oro?",
+   "r": "Suele subir. El oro se cotiza en dólares: si el dólar vale menos, se necesitan más dólares por onza."
+  },
+  {
+   "t": "Paciencia pagada",
+   "x": "La mayor parte de la ganancia de la bolsa llega en pocos días al año. Quien sale y entra seguido se los pierde."
+  },
+  {
+   "t": "Impuestos y bróker",
+   "x": "Conozca cómo declara sus inversiones en el exterior. Pregúntele a un contador antes de que llegue la fecha."
+  },
+  {
+   "t": "Acertijo",
+   "x": "Usted invierte $200 al mes durante 5 años sin ganancias. ¿Cuánto puso en total?",
+   "r": "$12.000. 200 × 12 meses × 5 años."
+  },
+  {
+   "t": "Una regla, no un presentimiento",
+   "x": "La diferencia entre invertir y apostar es tener reglas escritas: cuándo entra, cuánto y cuándo sale."
+  }
+ ],
+ "redes": [
+  "📲 Más contenido diario en Instagram: <a href=\"https://instagram.com/danilo.masfin\">@danilo.masfin</a>",
+  "🎥 Videos cortos en TikTok: <a href=\"https://www.tiktok.com/@master.financiero\">@master.financiero</a>",
+  "▶️ Clases completas en YouTube: <a href=\"https://www.youtube.com/@jovenesfinancieros\">Master Financiero</a>",
+  "👍 Síganos en Facebook: Máster Financiero"
+ ]
+}
