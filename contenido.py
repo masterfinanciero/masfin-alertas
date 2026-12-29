@@ -5,7 +5,8 @@ MASFIN Trading (lun-vie):
   4:05 p. m. Colombia  -> Cápsula de trading (gestión de riesgo, psicología, noticias).
 MASFIN Bolsa (lun-sáb):
   10:05 a. m. Colombia -> Idea de bolsa / acertijo (la respuesta sale al día siguiente).
-MASFIN Bolsa 6:05 p. m. (lun-vie): estudio académico / ventaja / frase.\nCada publicación cierra con los enlaces a YouTube, Facebook e Instagram.
+MASFIN Bolsa: además dividendos (lun 8 a. m.), portafolio (mié 12 m.) y valorizaciones + criptos (vie 5 p. m.), ver bolsa_semana.py.
+MASFIN Bolsa 6:05 p. m. (lun-vie): estudio académico / estrategia validada / frase.\nCada publicación cierra con los enlaces a YouTube, Facebook e Instagram.
 El banco de cápsulas está en contenido.json: se puede ampliar sin tocar el código.
 """
 import json, os, re, html, datetime as dt
@@ -86,15 +87,21 @@ def mensajes(ahora_utc, get):
         if ayer.get("r"):
             txt = f"✅ <b>Respuesta de ayer:</b> {ayer['r']}\n\n" + txt
         out.append(("TELEGRAM_CHAT_BOLSA", txt + redes(dia + 2, b)))
-    if co.hour == 18 and sem < 5:   # Bolsa 6 p. m.: estudio académico / ventaja / frase
+    if co.hour == 18 and sem < 5:   # Bolsa 6 p. m.: estudio académico / estrategia validada / frase
         k = dia % 3
         if k == 0:
             c = b["estudios"][(dia // 3) % len(b["estudios"])]
             out.append(("TELEGRAM_CHAT_BOLSA", f"🎓 <b>ESTUDIO · {c['t']}</b>\n{c['x']}" + redes(dia, b)))
         elif k == 1:
-            c = b["ventajas"][(dia // 3) % len(b["ventajas"])]
-            out.append(("TELEGRAM_CHAT_BOLSA", f"🧪 <b>VENTAJA MASFIN · {c['t']}</b>\n{c['x']}" + redes(dia, b)))
+            c = b["estrategias"][(dia // 3) % len(b["estrategias"])]
+            out.append(("TELEGRAM_CHAT_BOLSA", f"🧪 <b>ESTRATEGIA VALIDADA MASFIN · {c['t']}</b>\n{c['x']}" + redes(dia, b)))
         else:
             f = b["frases"][(dia + 5) % len(b["frases"])]
             out.append(("TELEGRAM_CHAT_BOLSA", f"💪 <b>FRASE DEL DÍA</b>\n<i>{f}</i>" + redes(dia, b)))
+    try:
+        import bolsa_semana
+        for chat, m in bolsa_semana.mensajes(co, get, b):
+            out.append((chat, m + redes(dia, b)))
+    except Exception as e:
+        print("Bolsa semanal no disponible:", e)
     return out

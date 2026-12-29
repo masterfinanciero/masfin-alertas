@@ -66,7 +66,7 @@
   },
   {
    "t": "Backtest con costos",
-   "x": "Un backtest sin spread ni comisiones engaña. Toda ventaja MASFIN se prueba con costos incluidos."
+   "x": "Un backtest sin spread ni comisiones engaña. Toda estrategia MASFIN se prueba con costos incluidos."
   },
   {
    "t": "Meseta, no pico",
@@ -89,8 +89,8 @@
    "x": "Si no hay señal, no hay operación. El aburrimiento cuesta más que cualquier comisión."
   },
   {
-   "t": "Ventaja validada",
-   "x": "Una ventaja MASFIN debe ganar en dos períodos distintos y con costos. Si solo ganó en uno, es ruido."
+   "t": "Estrategia validada",
+   "x": "Una estrategia MASFIN debe ganar en dos períodos distintos y con costos. Si solo ganó en uno, es ruido."
   },
   {
    "t": "Cuidado con el fin de semana",
@@ -228,7 +228,7 @@
   },
   {
    "t": "El 97% del day trading pierde",
-   "x": "Chague, De-Losso y Giovannetti (2019) siguieron a todos los day traders de futuros de Brasil: de los que insistieron más de 300 días, el 97% perdió dinero. Sin ventaja validada, el day trading es una apuesta."
+   "x": "Chague, De-Losso y Giovannetti (2019) siguieron a todos los day traders de futuros de Brasil: de los que insistieron más de 300 días, el 97% perdió dinero. Sin estrategia validada, el day trading es una apuesta."
   },
   {
    "t": "La tendencia sí existe",
@@ -255,7 +255,7 @@
    "x": "Lucca y Moench (2015) mostraron que gran parte de la subida del S&P 500 durante años ocurrió en las 24 horas antes de los anuncios de la Fed."
   }
  ],
- "ventajas": [
+ "estrategias": [
   {
    "t": "Tendencia Bitcoin 50 · validada",
    "x": "Dentro de Bitcoin solo con 2 cierres diarios seguidos sobre su media de 50 días; fuera con 2 por debajo. Probada 2015-2026 en dos períodos distintos. La alerta llega sola a este tema."
@@ -270,7 +270,57 @@
   },
   {
    "t": "Siembra mensual",
-   "x": "Comprar oro y Nasdaq con la misma cuota cada mes, sin mirar el precio. No es una ventaja de corto plazo: es la forma más simple de no depender del timing."
+   "x": "Comprar oro y Nasdaq con la misma cuota cada mes, sin mirar el precio. No es una estrategia de corto plazo: es la forma más simple de no depender del timing."
+  }
+ ],
+ "portafolios": [
+  {
+   "t": "Dividendos MASFIN",
+   "x": "Para quien quiere un ingreso que llegue cada mes: un ETF de dividendos que crecen, uno de ingreso mensual y un fondo inmobiliario.",
+   "w": {
+    "SCHD": 40,
+    "JEPI": 30,
+    "O": 30
+   }
+  },
+  {
+   "t": "Clásico 60/40",
+   "x": "El portafolio de toda la vida: 60 % acciones de EE. UU. y 40 % bonos. Menos emoción, caídas más suaves.",
+   "w": {
+    "VOO": 60,
+    "BND": 40
+   }
+  },
+  {
+   "t": "Todo Terreno",
+   "x": "Inspirado en el portafolio de Ray Dalio: pensado para aguantar crecimiento, recesión, inflación y deflación.",
+   "w": {
+    "VTI": 30,
+    "TLT": 40,
+    "IEF": 15,
+    "GLD": 8,
+    "DBC": 7
+   }
+  },
+  {
+   "t": "Granero",
+   "x": "Los tres activos del Granero MASFIN para crecer a largo plazo: Nasdaq, oro y Bitcoin.",
+   "w": {
+    "QQQ": 40,
+    "GLD": 40,
+    "BTC-USD": 20
+   }
+  },
+  {
+   "t": "Tecnología pura",
+   "x": "Para el que cree en la tecnología a largo plazo: más subida y también caídas más fuertes.",
+   "w": {
+    "QQQ": 50,
+    "NVDA": 15,
+    "MSFT": 15,
+    "AAPL": 10,
+    "GOOGL": 10
+   }
   }
  ]
 }
