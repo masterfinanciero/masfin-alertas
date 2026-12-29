@@ -132,16 +132,23 @@ def usd(x):
     return f"${x:,.0f}".replace(",", ".")
 
 
+# Todo se publica en MASFIN CLUB (un solo espacio), en sus temas de alertas cerrados.
+CLUB = "-1006060126860"
+DESTINO = {"TELEGRAM_CHAT_TRADING": (CLUB, 28),   # tema 📰 Alertas Trading
+           "TELEGRAM_CHAT_BOLSA": (CLUB, 29)}     # tema 🏦 Alertas Bolsa
+
+
 def enviar(chat_env, texto):
-    if DRY or not os.environ.get("TELEGRAM_TOKEN") or not os.environ.get(chat_env):
-        print(f"---- MENSAJE ({chat_env}) ----\n" + texto)
+    chat, tema = DESTINO.get(chat_env, (os.environ.get(chat_env), None))
+    if DRY or not os.environ.get("TELEGRAM_TOKEN") or not chat:
+        print(f"---- MENSAJE ({chat_env} -> tema {tema}) ----\n" + texto)
         return
-    data = urllib.parse.urlencode({
-        "chat_id": os.environ[chat_env], "text": texto,
-        "parse_mode": "HTML", "disable_web_page_preview": "true"}).encode()
+    campos = {"chat_id": chat, "text": texto, "parse_mode": "HTML", "disable_web_page_preview": "true"}
+    if tema:
+        campos["message_thread_id"] = str(tema)
     urllib.request.urlopen(
         f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/sendMessage",
-        data=data, timeout=30).read()
+        data=urllib.parse.urlencode(campos).encode(), timeout=30).read()
 
 
 def cargar_estado():
