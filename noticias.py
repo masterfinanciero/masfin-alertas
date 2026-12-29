@@ -7,7 +7,7 @@ Lee el calendario económico de la semana (ForexFactory, JSON público) y avisa:
 
 La lista ARSENAL se edita aquí: palabra del título + país -> módulo y activo.
 """
-import json, datetime as dt, urllib.request
+import json, re, datetime as dt, urllib.request
 from zoneinfo import ZoneInfo
 
 CO = ZoneInfo("America/Bogota")
@@ -71,12 +71,13 @@ def hora(t):
 
 def linea(e):
     c = e["t"].astimezone(CO)
-    hc = f"{DIAS[c.weekday()]} {c.day} {MESES[c.month-1]} · {hora(c)} Colombia"
-    hn = hora(e["t"].astimezone(NY)) + " NY"
-    prev = f" · previsión {e['forecast']} (anterior {e['previous']})" if e.get("forecast") else ""
-    nota = f"\n   ↳ {e['nota']}" if e["nota"] else ""
-    return (f"🕐 <b>{hc}</b> ({hn}) · {e['country']} {e['title']}{prev}\n"
-            f"   🤖 {e['modulo']} → {e['activo']}{nota}")
+    nombre = re.sub(r"^[0-9/b]+ ", "", e["modulo"]).split(" (")[0]
+    return f"🕐 <b>{hora(c)}</b> · {nombre}"
+
+
+def dia(e):
+    c = e["t"].astimezone(CO)
+    return f"{DIAS[c.weekday()]} {c.day} {MESES[c.month-1]}"
 
 
 def mensajes(eventos, ahora, vispera):
@@ -85,11 +86,10 @@ def mensajes(eventos, ahora, vispera):
     if vispera:
         prox = [e for e in ev if dt.timedelta(0) < e["t"] - ahora <= dt.timedelta(hours=24)]
         if prox:
-            msgs.append("📰 <b>MASFIN TRADING · NOTICIAS DEL ARSENAL (próximas 24 h)</b>\n\n"
-                        + "\n\n".join(linea(e) for e in prox)
-                        + "\n\n✅ Deje el PC o VPS encendido con el Arsenal activo y revise su riesgo.")
+            msgs.append(f"📰 <b>NOTICIAS DEL ARSENAL · {dia(prox[0])}</b>\n"
+                        + "\n".join(linea(e) for e in prox)
+                        + "\n✅ Deje el Arsenal encendido")
     pronto = [e for e in ev if 40 <= (e["t"] - ahora).total_seconds() / 60 < 100]
     if pronto:
-        msgs.append("⏰ <b>NOTICIA DEL ARSENAL EN 1 HORA</b>\n\n" + "\n\n".join(linea(e) for e in pronto)
-                    + "\n\n✅ Arsenal encendido, MT5 conectado y sin operaciones abiertas que estorben.")
+        msgs.append("⏰ <b>EN 1 HORA</b>\n" + "\n".join(linea(e) for e in pronto) + "\n✅ Arsenal encendido y MT5 conectado")
     return msgs
