@@ -24,7 +24,7 @@ Uso local de prueba: python alerta.py --dry   (no envía nada, imprime)
 import csv, io, json, os, sys, datetime as dt, urllib.request, urllib.parse
 
 DRY = "--dry" in sys.argv
-UA = {"User-Agent": "Mozilla/5.0 (GraneroMASFIN)"}
+UA = {"User-Agent": "Mozilla/5.0 (GraneroMASFIN; masfin-alertas@users.noreply.github.com)"}
 
 
 def get(url, timeout=30):
@@ -195,6 +195,9 @@ def main():
                     enviar(chat, m)
             except Exception as e:
                 print("Contenido no disponible:", e)
+        if manual:  # botón "Run workflow" en modo prueba: confirma que el bot publica en los temas
+            for chat in ("TELEGRAM_CHAT_TRADING", "TELEGRAM_CHAT_BOLSA"):
+                enviar(chat, "✅ <b>Alertas MASFIN conectadas al CLUB.</b> Desde hoy los avisos llegan solos a este tema.")
         if diaria:
             granero()
     else:
