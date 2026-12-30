@@ -99,6 +99,12 @@ def mensajes(ahora_utc, get):
             f = b["frases"][(dia + 5) % len(b["frases"])]
             out.append(("TELEGRAM_CHAT_BOLSA", f"💪 <b>FRASE DEL DÍA</b>\n<i>{f}</i>" + redes(dia, b)))
     try:
+        import plan_enero
+        for chat, m in plan_enero.mensajes(co):
+            out.append((chat, m + redes(dia, b)))
+    except Exception as e:
+        print("Plan de enero no disponible:", e)
+    try:
         import bolsa_semana
         for chat, m in bolsa_semana.mensajes(co, get, b):
             out.append((chat, m + redes(dia, b)))
