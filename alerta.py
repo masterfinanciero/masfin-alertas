@@ -136,6 +136,7 @@ def usd(x):
 CLUB = "-1006060126860"
 DESTINO = {"TELEGRAM_CHAT_TRADING": (CLUB, 28),   # tema 📰 Alertas Trading
            "TELEGRAM_CHAT_BOLSA": (CLUB, 29)}     # tema 🏦 Alertas Bolsa
+DESTINO["PRIVADO_DANILO"] = ("639393892", None)   # chat privado de Danilo con @MasfinAlertas_bot
 
 
 def enviar(chat_env, texto):
