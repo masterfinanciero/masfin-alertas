@@ -105,6 +105,11 @@ def mensajes(ahora_utc, get):
     except Exception as e:
         print("Plan de enero no disponible:", e)
     try:
+        import recordatorios_atm
+        out.extend(recordatorios_atm.mensajes(co))
+    except Exception as e:
+        print("Recordatorios ATM no disponibles:", e)
+    try:
         import bolsa_semana
         for chat, m in bolsa_semana.mensajes(co, get, b):
             out.append((chat, m + redes(dia, b)))
