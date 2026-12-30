@@ -65,7 +65,7 @@ def mensajes(co):
     """co = hora Colombia. Devuelve [(destino, texto)]."""
     out = []
     d = co.date()
-    if d == dt.date(2026, 12, 30) and co.hour == 17:
+    if d == dt.date(2027, 1, 4) and co.hour == 6:
         out.append(("PRIVADO_DANILO", PLAN))
     if co.hour == 7 and habil(d):
         f = d.isoformat()
